@@ -18,6 +18,7 @@
 #
 #WORKDIR /app
 #
+
 #COPY --from=builder /app/target/patient-service-0.0.1-SNAPSHOT.jar ./app.jar
 #
 #EXPOSE 4000
@@ -35,7 +36,7 @@ ENV MAVEN_OPTS="-Dhttps.protocols=TLSv1.2"
 COPY pom.xml .
 COPY src ./src
 
-# ✅ Removed go-offline — just build directly
+# Removed go-offline — just build directly
 RUN mvn clean package -DskipTests -B
 
 FROM eclipse-temurin:21-jre AS runner

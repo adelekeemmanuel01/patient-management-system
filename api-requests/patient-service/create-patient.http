@@ -1,10 +1,10 @@
-### GET request to example server
+### Creates a new patint entity
 POST http://localhost:4000/patients
 Content-Type: application/json
 
 {
   "name": "Ayo Doe with now billing account",
-  "email": "testttemmybilllingg9@example.com",
+  "email": "testAdeAdeEmmyTosin@example.com",
   "address": "123 main street",
   "dateOfBirth": "1995-09-09",
   "registeredDate": "2026-11-28"
