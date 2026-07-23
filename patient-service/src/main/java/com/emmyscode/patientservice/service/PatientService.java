@@ -5,6 +5,7 @@ import com.emmyscode.patientservice.dto.PatientResponseDTO;
 import com.emmyscode.patientservice.exception.EmailAlreadyExistsException;
 import com.emmyscode.patientservice.exception.PatientNotFoundException;
 import com.emmyscode.patientservice.grpc.BillingServiceGrpcClient;
+import com.emmyscode.patientservice.kafka.KafkaProducer;
 import com.emmyscode.patientservice.mapper.PatientMapper;
 import com.emmyscode.patientservice.model.Patient;
 import com.emmyscode.patientservice.repository.PatientRepository;
@@ -17,10 +18,12 @@ import java.util.UUID;
 public class PatientService {
     private final PatientRepository patientRepository;
     private final BillingServiceGrpcClient billingServiceGrpcClient;
+    private final KafkaProducer kafkaProducer;
 
-    public PatientService(PatientRepository patientRepository, BillingServiceGrpcClient billingServiceGrpcClient) {
+    public PatientService(PatientRepository patientRepository, BillingServiceGrpcClient billingServiceGrpcClient, KafkaProducer kafkaProducer) {
         this.patientRepository = patientRepository;
         this.billingServiceGrpcClient = billingServiceGrpcClient;
+        this.kafkaProducer = kafkaProducer;
     }
 
     // Get all patients
@@ -42,6 +45,8 @@ public class PatientService {
                 patient.getName(),
                 patient.getEmail()
         );
+
+        kafkaProducer.sendEvent(patient);
 
         return PatientMapper.toDTO(patient);
     }
