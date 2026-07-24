@@ -32,6 +32,7 @@ public class KafkaProducer {
         }catch (Exception e){
             log.error("Error sending patientCreated event: {}" , event);
         }
+
     }
 
 
