@@ -19,9 +19,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-
-
-    //password encorder
+    //password encoder
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
