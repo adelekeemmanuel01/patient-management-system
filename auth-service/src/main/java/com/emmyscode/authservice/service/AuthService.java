@@ -1,7 +1,6 @@
 package com.emmyscode.authservice.service;
 
 import com.emmyscode.authservice.dto.LoginRequestDTO;
-import com.emmyscode.authservice.model.User;
 import com.emmyscode.authservice.util.JwtUtil;
 import io.jsonwebtoken.JwtException;
 import org.springframework.security.crypto.password.PasswordEncoder;
