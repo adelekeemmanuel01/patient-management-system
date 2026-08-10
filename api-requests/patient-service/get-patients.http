@@ -3,9 +3,6 @@
 
 #GET http://localhost:4004/api/patients
 
-#GET http://localhost:4004/actuator
-
-#GET http://localhost:4004/actuator/gateway/routes
-
 GET http://localhost:4004/api/patients
+Authorization: Bearer {{token}}
 ###
